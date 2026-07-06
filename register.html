@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | Register</title>
+    <style>
+      :root { --primary:#154c79; --accent:#ffb703; --bg:#f5f7fb; --text:#1f2937; --muted:#6b7280; --card:#ffffff; --danger:#dc2626; --success:#16a34a; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#eef4ff 0%, var(--bg) 100%); color:var(--text); }
+      .container { max-width:1200px; margin:0 auto; padding:24px; }
+      .nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+      .nav a { text-decoration:none; color:var(--primary); background:white; padding:10px 14px; border-radius:999px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,.06); transition:all 0.2s ease; }
+      .nav a:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+      .grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; }
+      .card { background:var(--card); border-radius:18px; padding:20px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+      .card h2 { margin-top:0; }
+      .intro-text { color:var(--muted); margin-bottom:14px; }
+      .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .full-width { grid-column:1 / -1; }
+      label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:.95rem; }
+      input, select, button { border:1px solid #d1d5db; border-radius:10px; padding:10px 12px; font:inherit; }
+      input:focus, select:focus { outline:2px solid rgba(37,99,235,.2); border-color:var(--primary); }
+      button { background:var(--primary); color:white; border:none; cursor:pointer; font-weight:700; }
+      button:hover { opacity:.95; }
+      .button-row { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+      .secondary { background:#e5e7eb; color:var(--text); }
+      .success { background:var(--success); }
+      .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+      .stat-box { background:#f9fafb; border-radius:12px; padding:12px; text-align:center; }
+      .status-note { text-align:center; color:var(--primary); font-weight:600; margin-bottom:14px; }
+      .stat-box strong { display:block; font-size:1.35rem; color:var(--primary); }
+      .search-box { margin-bottom:12px; }
+      .search-box input { width:100%; }
+      .student-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+      .student-item { border:1px solid #e5e7eb; border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+      .student-item strong { display:block; }
+      .student-meta { color:var(--muted); font-size:.92rem; }
+      .actions { display:flex; gap:8px; }
+      .edit-btn { background:var(--accent); color:#111827; }
+      .delete-btn { background:var(--danger); padding:8px 10px; }
+      @media (max-width:800px) { .grid, .form-grid, .stats { grid-template-columns:1fr; } .student-item { flex-direction:column; align-items:flex-start; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <p id="statusNote" class="status-note">Tip: use the search box to quickly find a student record.</p>
+
+      <div class="grid">
+        <section class="card">
+          <h2 id="formTitle">Student Registration Form</h2>
+          <p class="intro-text">Please fill in the details below to register a new student at Rhea Institute of Technology.</p>
+          <form id="studentForm">
+            <div class="form-grid">
+              <label>Student ID (Optional)<input type="text" id="studentId" placeholder="Auto-generated if left blank" /></label>
+              <label>Full Name<input type="text" id="fullName" placeholder="Enter full name" required /></label>
+              <label>Gender<select id="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+              <label>Date of Birth<input type="date" id="dob" required /></label>
+              <label>Phone Number<input type="tel" id="phone" placeholder="Enter phone number" required /></label>
+              <label>Email Address<input type="email" id="email" placeholder="Enter email address" required /></label>
+              <label class="full-width">Address<textarea id="address" rows="2" placeholder="Enter residential address"></textarea></label>
+              <label>Course<input type="text" id="course" placeholder="e.g. Computer Science" required /></label>
+              <label>Intake<input type="text" id="intake" placeholder="e.g. Sept 2026" required /></label>
+              <label>Guardian Name<input type="text" id="guardianName" placeholder="Guardian full name" /></label>
+              <label>Guardian Contact<input type="tel" id="guardianContact" placeholder="Guardian phone number" /></label>
+              <label class="full-width">Photo Upload (Optional)<input type="file" id="photo" accept="image/*" /></label>
+            </div>
+            <div class="button-row">
+              <button type="submit" id="submitButton">Submit Registration</button>
+              <button type="button" id="cancelEdit" class="secondary" hidden>Cancel Edit</button>
+              <button type="reset" class="secondary">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Student Records</h2>
+          <div class="stats">
+            <div class="stat-box"><strong id="totalStudents">0</strong>Total</div>
+            <div class="stat-box"><strong id="totalDepartments">0</strong>Departments</div>
+            <div class="stat-box"><strong id="latestStudent">-</strong>Latest</div>
+          </div>
+          <div class="search-box"><input type="search" id="searchInput" placeholder="Search by name, email, or department" /></div>
+          <ul id="studentList" class="student-list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "rit-students";
+      const form = document.getElementById("studentForm");
+      const studentList = document.getElementById("studentList");
+      const totalStudents = document.getElementById("totalStudents");
+      const totalDepartments = document.getElementById("totalDepartments");
+      const latestStudent = document.getElementById("latestStudent");
+      const searchInput = document.getElementById("searchInput");
+      const formTitle = document.getElementById("formTitle");
+      const statusNote = document.getElementById("statusNote");
+      const submitButton = document.getElementById("submitButton");
+      const cancelEditButton = document.getElementById("cancelEdit");
+      let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      let editingId = null;
+
+      function saveStudents(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }
+      function getFormData(){ return { studentId:document.getElementById("studentId").value.trim(), fullName:document.getElementById("fullName").value.trim(), gender:document.getElementById("gender").value, dob:document.getElementById("dob").value, phone:document.getElementById("phone").value.trim(), email:document.getElementById("email").value.trim(), address:document.getElementById("address").value.trim(), course:document.getElementById("course").value.trim(), intake:document.getElementById("intake").value.trim(), guardianName:document.getElementById("guardianName").value.trim(), guardianContact:document.getElementById("guardianContact").value.trim(), photo:document.getElementById("photo").files[0] ? document.getElementById("photo").files[0].name : "" }; }
+      function resetForm(){ form.reset(); editingId=null; formTitle.textContent="Student Registration Form"; submitButton.textContent="Submit Registration"; submitButton.className=""; cancelEditButton.hidden=true; }
+      function renderStudents(){
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = students.filter((s)=>`${s.fullName || s.name} ${s.email} ${s.course || s.department}`.toLowerCase().includes(query));
+        if(!filtered.length){ studentList.innerHTML="<li class='student-item'><span>No matching students found.</span></li>"; totalStudents.textContent = students.length; totalDepartments.textContent = new Set(students.map(s=>s.course || s.department)).size; latestStudent.textContent = students.length ? (students[students.length-1].fullName || students[students.length-1].name || "").split(" ")[0] : "-"; return; }
+        totalStudents.textContent = students.length; totalDepartments.textContent = new Set(students.map(s=>s.course || s.department)).size; latestStudent.textContent = students.length ? (students[students.length-1].fullName || students[students.length-1].name || "").split(" ")[0] : "-";
+        studentList.innerHTML = filtered.slice().reverse().map((student)=>`<li class="student-item"><div><strong>${student.fullName || student.name}</strong><div class="student-meta">ID: ${student.studentId || "Auto"} • ${student.email}</div><div class="student-meta">${student.course || student.department} • Intake ${student.intake || "-"} • ${student.gender || "-"}</div></div><div class="actions"><button class="edit-btn" data-action="edit" data-id="${student.id}">Edit</button><button class="delete-btn" data-action="delete" data-id="${student.id}">Delete</button></div></li>`).join("");
+      }
+      form.addEventListener("submit", (event)=>{ event.preventDefault(); const values=getFormData(); if(!values.fullName||!values.email||!values.phone||!values.course||!values.intake||!values.gender||!values.dob) return; const studentId = values.studentId || `RIT-${String(students.length + 1001).padStart(4,"0")}`; if(editingId){ students = students.map((student)=> student.id === editingId ? {...student, ...values, studentId: values.studentId || student.studentId || studentId} : student); } else { students.push({id:Date.now().toString(), studentId, ...values}); } saveStudents(); renderStudents(); resetForm(); form.reset(); });
+      studentList.addEventListener("click", (event)=>{ const button = event.target.closest("button"); if(!button) return; const id=button.getAttribute("data-id"); const action=button.getAttribute("data-action"); if(action==="delete"){ students=students.filter((student)=>student.id!==id); saveStudents(); renderStudents(); if(editingId===id) resetForm(); } if(action==="edit"){ const student=students.find((entry)=>entry.id===id); if(!student) return; editingId=id; document.getElementById("studentId").value=student.studentId || ""; document.getElementById("fullName").value=student.fullName || student.name || ""; document.getElementById("gender").value=student.gender || ""; document.getElementById("dob").value=student.dob || ""; document.getElementById("phone").value=student.phone || ""; document.getElementById("email").value=student.email || ""; document.getElementById("address").value=student.address || ""; document.getElementById("course").value=student.course || student.department || ""; document.getElementById("intake").value=student.intake || ""; document.getElementById("guardianName").value=student.guardianName || ""; document.getElementById("guardianContact").value=student.guardianContact || ""; document.getElementById("photo").value=""; formTitle.textContent="Edit Student Details"; submitButton.textContent="Update Student"; submitButton.className="success"; cancelEditButton.hidden=false; document.getElementById("fullName").focus(); } });
+      cancelEditButton.addEventListener("click", ()=>{ resetForm(); form.reset(); });
+      searchInput.addEventListener("input", renderStudents);
+      if (statusNote) {
+        statusNote.textContent = "Tip: use the search box to quickly find a student record.";
+      }
+      renderStudents();
+    </script>
+  </body>
+</html>

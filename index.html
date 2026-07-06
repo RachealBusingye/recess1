@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | Home</title>
+    <style>
+      :root { --primary:#154c79; --accent:#ffb703; --bg:#f5f7fb; --text:#1f2937; --muted:#6b7280; --card:#ffffff; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#eef4ff 0%, var(--bg) 100%); color:var(--text); }
+      .container { max-width:1100px; margin:0 auto; padding:24px; }
+      .nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+      .nav a { text-decoration:none; color:var(--primary); background:white; padding:10px 14px; border-radius:999px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,.06); transition:all 0.2s ease; }
+      .nav a:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+      .hero { background:linear-gradient(120deg,var(--primary),#2563eb); color:white; padding:32px; border-radius:22px; box-shadow:0 15px 35px rgba(21,76,121,.2); }
+      .hero h1 { margin:0 0 8px; font-size:2rem; }
+      .hero p { margin:0 0 16px; opacity:.95; }
+      .hero .actions a { display:inline-block; margin-right:10px; text-decoration:none; background:white; color:var(--primary); padding:10px 14px; border-radius:10px; font-weight:700; }
+      .highlight { font-size:1.05rem; margin-top:8px; font-weight:700; color:var(--accent); }
+      .section-title { margin:24px 0 12px; font-size:1.2rem; color:var(--primary); }
+      .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px; }
+      .card { background:var(--card); border-radius:16px; padding:18px; box-shadow:0 10px 25px rgba(15,23,42,.07); }
+      .card h3 { margin-top:0; }
+      .announcement-section { background:var(--card); border-radius:18px; padding:20px; margin-top:20px; box-shadow:0 10px 25px rgba(15,23,42,.07); }
+      .announcement-list { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+      .announcement-list li { background:#f9fafb; padding:12px 14px; border-left:4px solid var(--primary); border-radius:8px; }
+      @media (max-width:800px) { .cards { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <section class="hero">
+        <h1>Welcome to Rhea Institute of Technology</h1>
+        <p>Rhea Institute of Technology is a forward-looking institution committed to excellence in technology, innovation, and student success.</p>
+        <p id="greeting" class="highlight"></p>
+        <div class="actions">
+          <a href="register.html">Register Now</a>
+          <a href="login.html">Student Login</a>
+        </div>
+      </section>
+
+      <h2 class="section-title">Featured Information & Announcements</h2>
+      <section class="announcement-section">
+        <ul class="announcement-list">
+          <li><strong>New Admission Intake:</strong> Registration for the new academic session is now open.</li>
+          <li><strong>Orientation Week:</strong> New students are invited to attend orientation next Monday.</li>
+          <li><strong>Student Portal:</strong> Use the portal to manage your registration and academic records easily.</li>
+        </ul>
+      </section>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Fast Registration</h3>
+          <p>Students can be registered quickly with accurate academic and contact details.</p>
+        </div>
+        <div class="card">
+          <h3>Easy Record Management</h3>
+          <p>Update, search, and remove student records with just a few clicks.</p>
+        </div>
+        <div class="card">
+          <h3>Student-Centered Support</h3>
+          <p>We focus on smooth onboarding and a simple experience for both staff and students.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const greeting = document.getElementById("greeting");
+      if (greeting) {
+        const hour = new Date().getHours();
+        const label = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+        greeting.textContent = `${label}! Welcome to the student portal.`;
+      }
+
+      document.querySelectorAll(".card").forEach((card, index) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(10px)";
+        setTimeout(() => {
+          card.style.transition = "all 0.5s ease";
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, 150 * index);
+      });
+    </script>
+  </body>
+</html>

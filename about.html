@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | About Us</title>
+    <style>
+      :root { --primary:#154c79; --accent:#ffb703; --bg:#f5f7fb; --text:#1f2937; --card:#ffffff; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#eef4ff 0%, var(--bg) 100%); color:var(--text); }
+      .container { max-width:1000px; margin:0 auto; padding:24px; }
+      .nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+      .nav a { text-decoration:none; color:var(--primary); background:white; padding:10px 14px; border-radius:999px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,.06); transition:all 0.2s ease; }
+      .nav a:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+      .hero { background:var(--card); border-radius:18px; padding:24px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+      .hero h1 { margin-top:0; }
+      .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+      .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:20px; }
+      button { background:var(--primary); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; margin-top:12px; }
+      .extra { margin-top:12px; color:var(--primary); font-weight:600; }
+      .card { background:var(--card); padding:18px; border-radius:16px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+      .course-list { padding-left:18px; margin:8px 0 0; }
+      .course-list li { margin-bottom:6px; }
+      @media (max-width:800px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <section class="hero">
+        <h1>About Rhea Institute of Technology</h1>
+        <p>Rhea Institute of Technology is dedicated to delivering quality education, practical training, and efficient academic administration through modern digital tools.</p>
+        <button id="toggleBtn" type="button">Show Our Values</button>
+        <p id="extraInfo" class="extra" hidden>Innovation, discipline, and student success guide everything we do.</p>
+      </section>
+
+      <div class="grid">
+        <div class="card">
+          <h3>History of the Institute</h3>
+          <p>Rhea Institute of Technology was founded to bridge the gap between academic excellence and practical industry skills. Over the years, it has grown into a trusted learning center known for innovation, discipline, and student-focused education.</p>
+        </div>
+        <div class="card">
+          <h3>Mission</h3>
+          <p>To provide quality education and practical training that prepares students for professional success and responsible citizenship.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Vision</h3>
+          <p>To become a leading technology-driven institution that produces skilled, ethical, and innovative graduates.</p>
+        </div>
+        <div class="card">
+          <h3>Why Choose Rhea Institute of Technology?</h3>
+          <p>We combine modern teaching methods, expert instructors, practical learning, and a strong support system to help students excel.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Courses Offered</h3>
+          <ul class="course-list">
+            <li>Computer Science</li>
+            <li>Information Technology</li>
+            <li>Engineering</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Student Support</h3>
+          <p>We offer mentorship, academic guidance, and a friendly learning environment for every student.</p>
+        </div>
+        <div class="card">
+          <h3>Career Focus</h3>
+          <p>Our programs are designed to build strong technical knowledge and workplace-ready skills.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleBtn");
+      const extraInfo = document.getElementById("extraInfo");
+      if (toggleBtn && extraInfo) {
+        toggleBtn.addEventListener("click", () => {
+          const isHidden = extraInfo.hidden;
+          extraInfo.hidden = !isHidden;
+          toggleBtn.textContent = isHidden ? "Hide Our Values" : "Show Our Values";
+        });
+      }
+    </script>
+  </body>
+</html>

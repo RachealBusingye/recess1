@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | Admin Dashboard</title>
+    <style>
+        :root {
+            --primary: #154c79;
+            --accent: #ffb703;
+            --bg: #f5f7fb;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --card: #ffffff;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, var(--bg) 100%);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, .08);
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            margin-bottom: 8px;
+            background: #f3f4f6;
+        }
+
+        .sidebar a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .main {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, .08);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: #f9fafb;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .search-box {
+            margin-bottom: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+        }
+
+        .student-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .student-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-meta {
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .actions button {
+            border: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 6px;
+            color: white;
+        }
+
+        .actions .edit {
+            background: var(--accent);
+            color: #111827;
+        }
+
+        .actions .delete {
+            background: var(--danger);
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @media (max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="topbar">
+            <div>
+                <h2 style="margin:0;">Admin Dashboard</h2>
+                <div>Rhea Institute of Technology</div>
+            </div>
+            <a href="login.html" onclick="localStorage.removeItem('rit-admin-auth')">Logout</a>
+        </div>
+
+        <div class="grid">
+            <aside class="sidebar">
+                <h3>Navigation</h3>
+                <a href="#" class="active" data-view="dashboard">Dashboard</a>
+                <a href="#" data-view="students">Students List</a>
+                <a href="#" data-view="search">Search Students</a>
+                <a href="#" data-view="edit">Edit Student Details</a>
+                <a href="#" data-view="delete">Delete Student Records</a>
+            </aside>
+
+            <main class="main">
+                <section id="dashboard" class="panel active">
+                    <h2>Dashboard</h2>
+                    <div class="stats">
+                        <div class="stat"><strong id="totalStudents">0</strong>Total Students</div>
+                        <div class="stat"><strong id="totalCourses">0</strong>Courses</div>
+                        <div class="stat"><strong id="latestIntake">-</strong>Latest Intake</div>
+                    </div>
+                    <p>Welcome, admin. Manage student registrations from this private dashboard.</p>
+                </section>
+
+                <section id="students" class="panel">
+                    <h2>Students List</h2>
+                    <ul id="studentList" class="student-list"></ul>
+                </section>
+
+                <section id="search" class="panel">
+                    <h2>Search Students</h2>
+                    <div class="search-box"><input type="search" id="searchInput"
+                            placeholder="Search by name, email, or course" /></div>
+                    <ul id="searchResults" class="student-list"></ul>
+                </section>
+
+                <section id="edit" class="panel">
+                    <h2>Edit Student Details</h2>
+                    <p>Select a student from the list to edit their record.</p>
+                    <ul id="editList" class="student-list"></ul>
+                </section>
+
+                <section id="delete" class="panel">
+                    <h2>Delete Student Records</h2>
+                    <p>Select a student to remove from the system.</p>
+                    <ul id="deleteList" class="student-list"></ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "rit-students";
+        const authKey = "rit-admin-auth";
+        const adminState = JSON.parse(localStorage.getItem(authKey) || "false");
+        if (!adminState) {
+            window.location.href = "login.html";
+        }
+
+        let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const studentList = document.getElementById("studentList");
+        const searchResults = document.getElementById("searchResults");
+        const editList = document.getElementById("editList");
+        const deleteList = document.getElementById("deleteList");
+        const totalStudents = document.getElementById("totalStudents");
+        const totalCourses = document.getElementById("totalCourses");
+        const latestIntake = document.getElementById("latestIntake");
+        const searchInput = document.getElementById("searchInput");
+        const sidebarLinks = document.querySelectorAll(".sidebar a");
+        const panels = document.querySelectorAll(".panel");
+
+        function saveStudents() { localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }
+        function getStudentLabel(student) { return student.fullName || student.name || "Unknown Student"; }
+        function renderLists() {
+            const query = (searchInput.value || "").trim().toLowerCase();
+            const filtered = students.filter((student) => `${getStudentLabel(student)} ${student.email || ""} ${student.course || student.department || ""}`.toLowerCase().includes(query));
+
+            totalStudents.textContent = students.length;
+            totalCourses.textContent = new Set(students.map((student) => student.course || student.department)).size;
+            latestIntake.textContent = students.length ? (students[students.length - 1].intake || "-") : "-";
+
+            const renderStudentItems = (target, action) => {
+                const items = (query ? filtered : students).slice().reverse();
+                target.innerHTML = items.map((student) => `
+            <li class="student-item">
+              <div>
+                <strong>${getStudentLabel(student)}</strong>
+                <div class="student-meta">ID: ${student.studentId || "Auto"} • ${student.email || ""}</div>
+                <div class="student-meta">${student.course || student.department || ""} • Intake ${student.intake || "-"}</div>
+              </div>
+              <div class="actions">
+                ${action === "edit" ? `<button class="edit" data-action="edit" data-id="${student.id}">Edit</button>` : ""}
+                ${action === "delete" ? `<button class="delete" data-action="delete" data-id="${student.id}">Delete</button>` : ""}
+              </div>
+            </li>
+          `).join("");
+            };
+
+            renderStudentItems(studentList, "view");
+            renderStudentItems(searchResults, "view");
+            renderStudentItems(editList, "edit");
+            renderStudentItems(deleteList, "delete");
+        }
+
+        sidebarLinks.forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+                sidebarLinks.forEach((item) => item.classList.remove("active"));
+                link.classList.add("active");
+                panels.forEach((panel) => panel.classList.remove("active"));
+                document.getElementById(link.getAttribute("data-view")).classList.add("active");
+            });
+        });
+
+        document.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) return;
+            const id = button.getAttribute("data-id");
+            const action = button.getAttribute("data-action");
+            if (action === "delete") {
+                students = students.filter((student) => student.id !== id);
+                saveStudents();
+                renderLists();
+            }
+            if (action === "edit") {
+                const student = students.find((entry) => entry.id === id);
+                if (!student) return;
+                const updatedName = prompt("Edit student name", student.fullName || student.name || "");
+                if (updatedName !== null) {
+                    student.fullName = updatedName;
+                    saveStudents();
+                    renderLists();
+                }
+            }
+        });
+
+        searchInput.addEventListener("input", renderLists);
+        renderLists();
+    </script>
+</body>
+
+</html>

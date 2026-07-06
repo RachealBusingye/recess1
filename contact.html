@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | Contact Us</title>
+    <style>
+      :root { --primary:#154c79; --accent:#ffb703; --bg:#f5f7fb; --text:#1f2937; --card:#ffffff; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#eef4ff 0%, var(--bg) 100%); color:var(--text); }
+      .container { max-width:1000px; margin:0 auto; padding:24px; }
+      .nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+      .nav a { text-decoration:none; color:var(--primary); background:white; padding:10px 14px; border-radius:999px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,.06); transition:all 0.2s ease; }
+      .nav a:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+      .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .card { background:var(--card); border-radius:16px; padding:18px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+      .map-frame { width:100%; height:260px; border:0; border-radius:12px; margin-top:12px; }
+      input, textarea, button { width:100%; padding:10px 12px; margin-top:10px; border:1px solid #d1d5db; border-radius:10px; font:inherit; }
+      button { background:var(--primary); color:white; border:none; cursor:pointer; font-weight:700; }
+      .feedback { margin-top:10px; font-weight:600; color:var(--primary); min-height:1.2em; }
+      @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Contact Information</h2>
+          <p><strong>Address:</strong> Kololo Street, Kampala, Uganda</p>
+          <p><strong>Phone Number:</strong> +256 700 123 456</p>
+          <p><strong>Email Address:</strong> info@rheainstitute.edu</p>
+          <iframe class="map-frame" src="https://www.google.com/maps?q=Kololo%20Street%20Kampala&z=14&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card">
+          <h2>Send a Message</h2>
+          <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+          <p id="feedback" class="feedback"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const contactForm = document.getElementById("contactForm");
+      const feedback = document.getElementById("feedback");
+      if (contactForm && feedback) {
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          feedback.textContent = "Thank you! Your message has been received.";
+          contactForm.reset();
+        });
+      }
+    </script>
+  </body>
+</html>

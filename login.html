@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhea Institute of Technology | Login</title>
+    <style>
+      :root { --primary:#154c79; --bg:#f5f7fb; --text:#1f2937; --card:#ffffff; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; background:linear-gradient(135deg,#eef4ff 0%, var(--bg) 100%); color:var(--text); }
+      .container { max-width:500px; margin:0 auto; padding:24px; }
+      .nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+      .nav a { text-decoration:none; color:var(--primary); background:white; padding:10px 14px; border-radius:999px; font-weight:600; box-shadow:0 4px 10px rgba(0,0,0,.06); transition:all 0.2s ease; }
+      .nav a:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+      .card { background:var(--card); border-radius:18px; padding:20px; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+      input, button { width:100%; padding:10px 12px; margin-top:10px; border:1px solid #d1d5db; border-radius:10px; font:inherit; }
+      button { background:var(--primary); color:white; border:none; cursor:pointer; font-weight:700; }
+      .message { margin-top:12px; font-weight:600; }
+      .hint { margin-top:8px; color:var(--primary); font-size:.95rem; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <div class="card">
+        <h2>Student Login</h2>
+        <p id="hint" class="hint">Use the demo credentials to test the portal.</p>
+        <form id="loginForm">
+          <input type="email" id="email" placeholder="Email Address" required />
+          <input type="password" id="password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+        <p class="message" id="message"></p>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const message = document.getElementById("message");
+      const hint = document.getElementById("hint");
+
+      if (hint) {
+        hint.textContent = "Use the demo credentials to test the portal.";
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (email === "admin@rit.edu" && password === "rit123") {
+          localStorage.setItem("rit-admin-auth", "true");
+          message.textContent = "Login successful. Redirecting to admin dashboard...";
+          message.style.color = "#16a34a";
+          setTimeout(() => window.location.href = "admin-dashboard.html", 1000);
+        } else {
+          message.textContent = "Invalid credentials. Try admin@rit.edu and rit123.";
+          message.style.color = "#dc2626";
+        }
+      });
+    </script>
+  </body>
+</html>
